@@ -8,28 +8,23 @@
 
 using namespace std;
 
-// Product Structure
 struct Product {
     int id;
     string name;
     string category;
     double price;
     int sold;
-    int dateAdded; // Lower number = newer
+    int dateAdded;
 };
 
-// Cart Item Structure
 struct CartItem {
     Product product;
     int quantity;
 };
 
-// ==========================================
-// 1. TRIE DATA STRUCTURE (Prefix Search & Auto-complete)
-// ==========================================
 struct TrieNode {
     unordered_map<char, TrieNode*> children;
-    set<int> productIds; // Stores product IDs matching this prefix
+    set<int> productIds;
     bool isEndOfWord;
     TrieNode() : isEndOfWord(false) {}
 };
@@ -38,7 +33,6 @@ class Trie {
 private:
     TrieNode* root;
 
-    // Helper to convert string to lowercase
     string toLower(string str) const {
         string lowerStr = str;
         transform(lowerStr.begin(), lowerStr.end(), lowerStr.begin(), ::tolower);
@@ -50,10 +44,8 @@ public:
         root = new TrieNode();
     }
 
-    // Insert product name and words into Trie
     void insert(const string& text, int productId) {
         string lowerText = toLower(text);
-        // Tokenize by space to allow prefix search on individual words (e.g., "Wireless" -> "Wire")
         string word = "";
         for (char c : lowerText) {
             if (c == ' ') {
@@ -68,7 +60,6 @@ public:
         if (!word.empty()) {
             insertWordPrefixes(word, productId);
         }
-        // Also insert the full string
         insertWordPrefixes(lowerText, productId);
     }
 
@@ -84,13 +75,12 @@ public:
         curr->isEndOfWord = true;
     }
 
-    // Search by prefix and return matching product IDs
     set<int> searchPrefix(const string& prefix) const {
         string lowerPrefix = toLower(prefix);
         TrieNode* curr = root;
         for (char c : lowerPrefix) {
             if (curr->children.find(c) == curr->children.end()) {
-                return {}; // Prefix not found
+                return {};
             }
             curr = curr->children[c];
         }
@@ -98,9 +88,6 @@ public:
     }
 };
 
-// ==========================================
-// 3. MERGE SORT ALGORITHM (Product Rankings)
-// ==========================================
 class Sorter {
 private:
     static void merge(vector<Product>& arr, int left, int mid, int right, bool (*comp)(const Product&, const Product&)) {
@@ -138,41 +125,36 @@ public:
     }
 };
 
-// Comparator functions for Merge Sort
 bool comparePriceLowToHigh(const Product& a, const Product& b) { return a.price < b.price; }
 bool comparePriceHighToLow(const Product& a, const Product& b) { return a.price > b.price; }
 bool comparePopularity(const Product& a, const Product& b) { return a.sold > b.sold; }
 bool compareNewest(const Product& a, const Product& b) { return a.dateAdded < b.dateAdded; }
 
-// ==========================================
-// E-COMMERCE ENGINE SYSTEM
-// ==========================================
 class ECommerceEngine {
 private:
-    // 2. HASH TABLE: Fast O(1) lookups for products by ID
     unordered_map<int, Product> productTable;
     Trie nameTrie;
     vector<CartItem> cart;
 
     void displayProductTable(const vector<Product>& list) const {
         cout << "\n=================================================================\n";
-        cout << left << setw(5) << "ID" 
-             << setw(35) << "Product Name" 
-             << setw(12) << "Category" 
-             << setw(10) << "Price" 
+        cout << left << setw(5) << "ID"
+             << setw(35) << "Product Name"
+             << setw(12) << "Category"
+             << setw(10) << "Price"
              << setw(10) << "Sold" << endl;
         cout << "=================================================================\n";
-        
+
         if (list.empty()) {
             cout << "No products found.\n";
             return;
         }
 
         for (const auto& p : list) {
-            cout << left << setw(5) << p.id 
-                 << setw(35) << (p.name.length() > 33 ? p.name.substr(0, 30) + "..." : p.name) 
-                 << setw(12) << p.category 
-                 << "P" << setw(9) << fixed << setprecision(2) << p.price 
+            cout << left << setw(5) << p.id
+                 << setw(35) << (p.name.length() > 33 ? p.name.substr(0, 30) + "..." : p.name)
+                 << setw(12) << p.category
+                 << "P" << setw(9) << fixed << setprecision(2) << p.price
                  << setw(10) << p.sold << endl;
         }
         cout << "=================================================================\n";
@@ -180,7 +162,6 @@ private:
 
 public:
     ECommerceEngine() {
-        // Load initial seed dataset
         vector<Product> initialProducts = {
             {1, "Wireless Noise-Canceling Headphones", "Electronics", 2499.00, 1250, 1},
             {2, "Smart Fitness Watch Tracker", "Electronics", 1299.00, 3400, 4},
@@ -199,10 +180,9 @@ public:
             {15, "Resistance Workout Bands Set 5pcs", "Sports", 399.00, 4500, 35}
         };
 
-        // Populate Hash Table and Trie
         for (const auto& p : initialProducts) {
-            productTable[p.id] = p;       // O(1) Hash Table insertion
-            nameTrie.insert(p.name, p.id);  // Trie prefix mapping
+            productTable[p.id] = p;
+            nameTrie.insert(p.name, p.id);
             nameTrie.insert(p.category, p.id);
         }
     }
@@ -212,12 +192,10 @@ public:
         for (const auto& pair : productTable) {
             list.push_back(pair.second);
         }
-        // Default sort by ID
         sort(list.begin(), list.end(), [](const Product& a, const Product& b) { return a.id < b.id; });
         displayProductTable(list);
     }
 
-    // Trie-based Prefix Search & Auto-complete
     void searchByPrefix() {
         cin.ignore();
         string query;
@@ -236,7 +214,6 @@ public:
         displayProductTable(results);
     }
 
-    // Hash Table O(1) Lookup by ID
     void lookupById() {
         int id;
         cout << "\nEnter Product ID for O(1) Hash Table lookup: ";
@@ -245,14 +222,13 @@ public:
         if (productTable.find(id) != productTable.end()) {
             const Product& p = productTable[id];
             cout << "\n[Found via Hash Table O(1)]\n";
-            cout << "ID: " << p.id << "\nName: " << p.name << "\nCategory: " << p.category 
+            cout << "ID: " << p.id << "\nName: " << p.name << "\nCategory: " << p.category
                  << "\nPrice: P" << p.price << "\nSold: " << p.sold << endl;
         } else {
             cout << "Product with ID " << id << " not found in Hash Table.\n";
         }
     }
 
-    // Merge Sort Ranking
     void rankAndSortProducts() {
         vector<Product> list;
         for (const auto& pair : productTable) {
