@@ -177,7 +177,18 @@ public:
             {12, "Hydrating Facial Skincare Serum", "Beauty", 399.00, 1890, 7},
             {13, "Matte Liquid Lipstick Makeup Kit", "Beauty", 299.00, 4890, 27},
             {14, "Non-Slip Yoga Exercise Mat 10mm", "Sports", 650.00, 2150, 33},
-            {15, "Resistance Workout Bands Set 5pcs", "Sports", 399.00, 4500, 35}
+            {15, "Resistance Workout Bands Set 5pcs", "Sports", 399.00, 4500, 35},
+            {16, "Ergonomic Wireless Gaming Mouse", "Electronics", 1150.00, 1980, 12},
+            {17, "Fast-Charge Power Bank 20000mAh", "Electronics", 1099.00, 3750, 8},
+            {18, "Structured Cotton Baseball Cap", "Fashion", 349.00, 1640, 14},
+            {19, "Polarized Aviator Sunglasses", "Fashion", 599.00, 2210, 11},
+            {20, "Ceramic Pour-Over Coffee Set", "Home", 880.00, 960, 17},
+            {21, "Hand-Poured Soy Candle Trio", "Home", 520.00, 2480, 13},
+            {22, "Daily Sunscreen SPF50 Lotion", "Beauty", 350.00, 3920, 16},
+            {23, "Gentle Foaming Face Cleanser", "Beauty", 320.00, 2760, 22},
+            {24, "Adjustable Dumbbell Set 20kg", "Sports", 1750.00, 1120, 24},
+            {25, "Insulated Sports Water Bottle 1L", "Sports", 480.00, 3380, 18},
+            {26, "Speed Skipping Jump Rope", "Sports", 250.00, 2640, 30}
         };
 
         for (const auto& p : initialProducts) {
