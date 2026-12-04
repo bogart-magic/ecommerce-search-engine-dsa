@@ -2,7 +2,7 @@
 
 A small product search engine that shows three core data structures and algorithms at work. It started as a C++ console program and now also has a browser demo, so you can try the ideas without compiling anything.
 
-**Live demo:** `https://<bogart-magic>.github.io/shopfinder-dsa/`
+**Live demo:** `https://<bogart-magic>.github.io/ecommerce-search-engine/`
 
 ## What it does
 
